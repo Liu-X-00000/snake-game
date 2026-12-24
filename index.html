@@ -24,8 +24,12 @@ canvas{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1/1;back
 .section-title{font-size:14px;font-weight:bold;margin-bottom:12px}
 .speed-list{display:grid;gap:8px}
 .speed-panel{padding:14px;background:#f7faf8;border:1px solid #edf2ef;border-radius:10px}
-.speed-slider{display:block;width:100%;height:34px;margin:4px 0 0;accent-color:#20a56b;touch-action:pan-y;cursor:pointer}
-.speed-labels{display:flex;justify-content:space-between;color:#829089;font-size:11px;margin-top:1px}
+.speed-slider{appearance:none;-webkit-appearance:none;display:block;width:100%;height:34px;margin:4px 0 0;padding:0;background:transparent;accent-color:#20a56b;touch-action:pan-x;cursor:pointer;outline:none}
+.speed-slider::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#b8e8cf 0%,#20a56b 100%);border:0}
+.speed-slider::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#b8e8cf 0%,#20a56b 100%);border:0}
+.speed-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-8.5px;border:3px solid #fff;border-radius:50%;background:#168b57;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.speed-slider::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#168b57;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.speed-labels{display:flex;justify-content:space-between;color:#829089;font-size:11px;margin-top:3px;pointer-events:none}
 .speed-current{font-size:13px;font-weight:700;color:#168b57;margin-left:7px}
 button{border:0;cursor:pointer;border-radius:7px;font-size:14px;font-weight:600;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button:active{opacity:.8;transform:scale(.98)}
@@ -54,7 +58,11 @@ button:active{opacity:.8;transform:scale(.98)}
  .right>.divider{display:none}
  .section-title{margin-bottom:6px}
  .speed-panel{padding:9px 13px}
- .speed-slider{height:30px;margin:0}
+ .speed-slider{height:38px;margin:1px 0 0}
+ .speed-slider::-webkit-slider-runnable-track{height:8px}
+ .speed-slider::-webkit-slider-thumb{width:28px;height:28px;margin-top:-10px}
+ .speed-slider::-moz-range-track{height:8px}
+ .speed-slider::-moz-range-thumb{width:22px;height:22px}
  .speed-labels{font-size:11px}
  .direction{--dpad-size:min(120px,calc((100vw - 66px)/3));grid-template-columns:repeat(3,var(--dpad-size));gap:7px;padding:10px 4px}
  .direction button{height:var(--dpad-size);width:var(--dpad-size);min-width:0;font-size:clamp(34px,10vw,50px);border-radius:16px}
@@ -83,7 +91,8 @@ button:active{opacity:.8;transform:scale(.98)}
  .section-title{margin-bottom:6px}
  .speed-list{display:block}
  .speed-panel{padding:8px}
- .speed-slider{height:26px}
+ .speed-slider{height:34px}
+ .speed-slider::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8px}
  .speed-labels{font-size:9px}
  .direction{--dpad-size:72px;grid-template-columns:repeat(3,var(--dpad-size));gap:5px;padding:7px;background:#f6f9f7;border-radius:9px}
  .direction button{height:var(--dpad-size);width:var(--dpad-size);min-width:0;font-size:32px}
@@ -107,10 +116,10 @@ button:active{opacity:.8;transform:scale(.98)}
  </main>
  <aside class="panel right">
   <section class="speed-panel">
-   <div class="section-title">⚡ 速度调节 <span class="speed-current" id="speedName">中速</span></div>
+   <div class="section-title">⚡ 滑动调节速度 <span class="speed-current" id="speedName">中速</span></div>
    <div class="speed-list">
     <input class="speed-slider" id="speedRange" type="range" min="1" max="4" step="1" value="2" aria-label="调整贪吃蛇速度" oninput="setSpeedLevel(this.value)">
-    <div class="speed-labels"><span>🐢 慢速</span><span>🚶 中速</span><span>🏃 快速</span><span>⚡ 极速</span></div>
+    <div class="speed-labels"><span>🐢 慢</span><span>中</span><span>快</span><span>⚡ 极速</span></div>
    </div>
   </section>
   <div class="divider"></div>
