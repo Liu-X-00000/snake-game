@@ -184,7 +184,7 @@ button:active{opacity:.8;transform:scale(.98)}
    <button class="primary" onclick="startGame()">▶ 开始 / 重新开始</button>
    <button class="secondary" id="pauseBtn" onclick="togglePause()">Ⅱ 暂停游戏</button>
   </section>
-  <div class="tip">操作说明<br>电脑：方向键或 WASD 控制方向，空格键暂停。<br>手机：游戏画面左侧滑块调速，下方方向按钮控制，也可在游戏区域滑动。<br>吃到食物得 10 分；撞墙或撞到自己则游戏结束。</div>
+  <div class="tip">操作说明<br>电脑：方向键或 WASD 控制方向，空格键暂停。<br>手机：游戏画面左侧滑块调速，下方方向按钮控制，也可在游戏区域滑动；连续点击同一方向键可提升至 1.5 倍速度。<br>吃到食物得 10 分；撞墙或撞到自己则游戏结束。</div>
  </aside>
 </div>
 <script>
@@ -194,10 +194,22 @@ var canvas=document.getElementById("board"),ctx=canvas.getContext("2d");
 var SIZE=20,N=20,snake=[],food={x:5,y:5};
 var dx=1,dy=0,nx=1,ny=0,score=0;
 var speed=480,timer=null,running=false,paused=false;
+var lastTurnX=null,lastTurnY=null,sameDirectionClicks=0,turnBoost=false;
 var best=0;
 try{best=Number(localStorage.getItem("snakeBest")||0)}catch(e){}
 document.getElementById("best").textContent=best;
 
+function currentInterval(){return turnBoost?speed/1.5:speed;}
+function restartTimer(){
+ if(!running)return;
+ clearInterval(timer);
+ timer=setInterval(update,currentInterval());
+}
+function updateSpeedLabel(){
+ var names=["慢速","中速","快速","极速"];
+ var index=[800,480,300,160].indexOf(speed);
+ document.getElementById("speedName").textContent=names[index<0?1:index]+(turnBoost?" ×1.5":"");
+}
 function draw(){
  ctx.fillStyle="#172b2a";ctx.fillRect(0,0,400,400);
  ctx.strokeStyle="#203936";ctx.lineWidth=1;
@@ -237,10 +249,11 @@ window.startGame=function(){
  clearInterval(timer);
  snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
  dx=1;dy=0;nx=1;ny=0;score=0;running=true;paused=false;
+ lastTurnX=null;lastTurnY=null;sameDirectionClicks=0;turnBoost=false;updateSpeedLabel();
  document.getElementById("score").textContent="0";
  document.getElementById("pauseBtn").textContent="Ⅱ 暂停游戏";
  document.getElementById("message").textContent="游戏进行中，祝你好运！";
- createFood();draw();timer=setInterval(update,speed);
+ createFood();draw();restartTimer();
 };
 function gameOver(){
  running=false;clearInterval(timer);
@@ -257,8 +270,8 @@ window.setSpeedLevel=function(level){
  var values=[800,480,300,160],names=["慢速","中速","快速","极速"];
  var index=Math.max(0,Math.min(3,Number(level)-1));
  speed=values[index];
- document.getElementById("speedName").textContent=names[index];
- if(running){clearInterval(timer);timer=setInterval(update,speed)}
+ updateSpeedLabel();
+ if(running)restartTimer();
  document.getElementById("message").textContent="当前速度："+names[index];
 };
 window.setSpeed=function(value){
@@ -268,7 +281,24 @@ window.setSpeed=function(value){
 };
 window.turn=function(x,y){
  if(!running||paused)return;
- if(x===-dx&&y===-dy)return;
+ // 以“下一步待执行方向”判断反向，避免快速连续按键时掉头穿过自身。
+ if(x===-nx&&y===-ny)return;
+ // 同一方向连续点击：第二次点击起启用 1.5 倍速度；不叠加倍率。
+ if(x===lastTurnX&&y===lastTurnY){
+  sameDirectionClicks++;
+  if(sameDirectionClicks>=2&&!turnBoost){
+   turnBoost=true;
+   updateSpeedLabel();
+   restartTimer();
+  }
+ }else{
+  lastTurnX=x;lastTurnY=y;sameDirectionClicks=1;
+  if(turnBoost){
+   turnBoost=false;
+   updateSpeedLabel();
+   restartTimer();
+  }
+ }
  nx=x;ny=y;
 };
 document.addEventListener("keydown",function(e){
