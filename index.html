@@ -38,8 +38,8 @@ button:active{opacity:.8;transform:scale(.98)}
 .primary{background:#20a56b;color:white;padding:13px;width:100%;min-height:48px}
 .secondary{background:#eaf0ed;color:#3f6251;padding:13px;width:100%;min-height:48px}
 .actions{display:grid;gap:9px}
-.direction{display:grid;grid-template-columns:repeat(3,100px);gap:8px;justify-content:center;padding:12px;background:#f6f9f7;border-radius:12px}
-.direction button{height:100px;width:100px;min-width:0;background:#e5f1ea;color:#176b45;font-size:42px;border-radius:16px;box-shadow:0 2px 0 #cbded2}
+.direction{display:grid;grid-template-columns:repeat(3,72px);gap:6px;justify-content:center;padding:10px;background:#f6f9f7;border-radius:12px}
+.direction button{height:72px;width:72px;min-width:0;background:#e5f1ea;color:#176b45;font-size:32px;border-radius:12px;box-shadow:0 2px 0 #cbded2}
 .empty{visibility:hidden}
 .tip{font-size:12px;color:#9aa4aa;line-height:1.9}
 .divider{height:1px;background:#edf0f2}
@@ -54,25 +54,31 @@ button:active{opacity:.8;transform:scale(.98)}
  canvas{width:min(100%,42svh);margin-inline:auto}
  .status{margin-top:8px;padding:8px;font-size:13px;min-height:36px}
  .right{display:flex;flex-direction:column;gap:10px}
- .right>section,.right>.actions,.right>.tip{width:100%}
+ .right>.control-layout,.right>.actions,.right>.tip{width:100%}
  .right>.divider{display:none}
- .section-title{margin-bottom:6px}
- .speed-panel{padding:9px 13px}
- .speed-slider{height:38px;margin:1px 0 0}
- .speed-slider::-webkit-slider-runnable-track{height:8px}
- .speed-slider::-webkit-slider-thumb{width:28px;height:28px;margin-top:-10px}
- .speed-slider::-moz-range-track{height:8px}
- .speed-slider::-moz-range-thumb{width:22px;height:22px}
- .speed-labels{font-size:11px}
- .direction{--dpad-size:min(120px,calc((100vw - 66px)/3));grid-template-columns:repeat(3,var(--dpad-size));gap:7px;padding:10px 4px}
- .direction button{height:var(--dpad-size);width:var(--dpad-size);min-width:0;font-size:clamp(34px,10vw,50px);border-radius:16px}
+ .control-layout{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:stretch}
+ .control-layout .speed-panel{padding:9px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+ .control-layout .section-title{font-size:12px;line-height:1.4;text-align:center;margin:0 0 5px}
+ .control-layout .speed-current{display:block;margin:2px 0 0}
+ .control-layout .speed-list{display:flex;flex-direction:column;align-items:center;gap:5px}
+ .speed-slider{writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;-webkit-appearance:slider-vertical;width:34px;height:142px;margin:4px 0;touch-action:pan-y}
+ .speed-slider::-webkit-slider-runnable-track{width:8px;height:100%;border-radius:99px;background:linear-gradient(180deg,#b8e8cf 0%,#20a56b 100%)}
+ .speed-slider::-webkit-slider-thumb{width:24px;height:24px;margin-left:-8px;border:3px solid #fff;border-radius:50%;background:#168b57;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+ .speed-slider::-moz-range-track{width:8px;border-radius:99px;background:linear-gradient(180deg,#b8e8cf 0%,#20a56b 100%)}
+ .speed-slider::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#168b57;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+ .speed-labels{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:1.3;margin:0}
+ .control-layout>section:not(.speed-panel){display:flex;flex-direction:column;justify-content:center;min-width:0}
+ .control-layout>section:not(.speed-panel) .section-title{text-align:center}
+ .direction{--dpad-size:min(78px,calc((100vw - 145px)/3));grid-template-columns:repeat(3,var(--dpad-size));gap:5px;padding:8px 2px;justify-content:center}
+ .direction button{height:var(--dpad-size);width:var(--dpad-size);min-width:0;font-size:clamp(28px,8vw,38px);border-radius:13px}
  .actions{grid-template-columns:1fr 1fr;gap:8px}
  .primary,.secondary{padding:10px 7px;font-size:13px;min-height:44px}
  .tip{line-height:1.55}
 }
 @media(max-width:360px){
- .direction{--dpad-size:min(104px,calc((100vw - 54px)/3));gap:6px}
- .direction button{border-radius:13px}
+ .control-layout{grid-template-columns:74px minmax(0,1fr);gap:7px}
+ .direction{--dpad-size:min(70px,calc((100vw - 125px)/3));gap:4px}
+ .direction button{border-radius:11px}
 }
 /* 手机横屏：游戏区与控制区并排，棋盘按屏幕高度自动缩放 */
 @media(max-width:900px) and (orientation:landscape){
@@ -91,9 +97,11 @@ button:active{opacity:.8;transform:scale(.98)}
  .section-title{margin-bottom:6px}
  .speed-list{display:block}
  .speed-panel{padding:8px}
- .speed-slider{height:34px}
- .speed-slider::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8px}
- .speed-labels{font-size:9px}
+ .speed-slider{width:30px;height:104px;margin:2px 0;writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;-webkit-appearance:slider-vertical}
+ .speed-slider::-webkit-slider-thumb{width:22px;height:22px;margin-left:-7px}
+ .speed-labels{font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .control-layout{grid-template-columns:76px minmax(0,1fr);gap:7px}
+ .control-layout .speed-panel{padding:6px 4px}
  .direction{--dpad-size:72px;grid-template-columns:repeat(3,var(--dpad-size));gap:5px;padding:7px;background:#f6f9f7;border-radius:9px}
  .direction button{height:var(--dpad-size);width:var(--dpad-size);min-width:0;font-size:32px}
  .actions{grid-template-columns:1fr 1fr;gap:6px}
@@ -115,27 +123,28 @@ button:active{opacity:.8;transform:scale(.98)}
   <div class="status" id="message" aria-live="polite">点击右侧「开始游戏」</div>
  </main>
  <aside class="panel right">
-  <section class="speed-panel">
-   <div class="section-title">⚡ 滑动调节速度 <span class="speed-current" id="speedName">中速</span></div>
-   <div class="speed-list">
-    <input class="speed-slider" id="speedRange" type="range" min="1" max="4" step="1" value="2" aria-label="调整贪吃蛇速度" oninput="setSpeedLevel(this.value)">
-    <div class="speed-labels"><span>🐢 慢</span><span>中</span><span>快</span><span>⚡ 极速</span></div>
-   </div>
-  </section>
-  <div class="divider"></div>
-  <section>
-   <div class="section-title">🎮 方位控制</div>
-   <div class="direction">
-    <span class="empty"></span><button onclick="turn(0,-1)" aria-label="向上">↑</button><span class="empty"></span>
-    <button onclick="turn(-1,0)" aria-label="向左">←</button><button onclick="turn(0,1)" aria-label="向下">↓</button><button onclick="turn(1,0)" aria-label="向右">→</button>
-   </div>
-  </section>
+  <div class="control-layout">
+   <section class="speed-panel">
+    <div class="section-title">⚡ 速度调节 <span class="speed-current" id="speedName">中速</span></div>
+    <div class="speed-list">
+     <input class="speed-slider" id="speedRange" type="range" min="1" max="4" step="1" value="2" aria-label="调整贪吃蛇速度" oninput="setSpeedLevel(this.value)">
+     <div class="speed-labels"><span>⚡ 极速</span><span>快</span><span>中</span><span>🐢 慢</span></div>
+    </div>
+   </section>
+   <section>
+    <div class="section-title">🎮 方位控制</div>
+    <div class="direction">
+     <span class="empty"></span><button onclick="turn(0,-1)" aria-label="向上">↑</button><span class="empty"></span>
+     <button onclick="turn(-1,0)" aria-label="向左">←</button><button onclick="turn(0,1)" aria-label="向下">↓</button><button onclick="turn(1,0)" aria-label="向右">→</button>
+    </div>
+   </section>
+  </div>
   <div class="divider"></div>
   <section class="actions">
    <button class="primary" onclick="startGame()">▶ 开始 / 重新开始</button>
    <button class="secondary" id="pauseBtn" onclick="togglePause()">Ⅱ 暂停游戏</button>
   </section>
-  <div class="tip">操作说明<br>电脑：方向键或 WASD 控制方向，空格键暂停。<br>手机：点击方向按钮，或在游戏区域滑动。<br>吃到食物得 10 分；撞墙或撞到自己则游戏结束。</div>
+  <div class="tip">操作说明<br>电脑：方向键或 WASD 控制方向，空格键暂停。<br>手机：左侧滑块调速，右侧方向按钮控制，也可在游戏区域滑动。<br>吃到食物得 10 分；撞墙或撞到自己则游戏结束。</div>
  </aside>
 </div>
 <script>
