@@ -43,16 +43,16 @@ button:active{opacity:.8;transform:scale(.98)}
  .stats{gap:8px;margin-bottom:10px}
  .stat{padding:9px 11px}
  .stat strong{font-size:clamp(20px,6vw,24px)}
- canvas{width:min(100%,56vh);width:min(100%,56svh)}
+ canvas{width:min(100%,48vh);width:min(100%,48svh)}
  .status{margin-top:9px;padding:10px;font-size:13px;min-height:38px}
  .right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
  .right .actions,.right .tip{grid-column:1/-1}
  .right .divider{display:none}
  .section-title{margin-bottom:8px}
  .speed-list{grid-template-columns:1fr 1fr;gap:6px}
- .speed{padding:10px 8px;font-size:13px;min-height:42px}
- .direction{gap:6px}
- .direction button{height:46px}
+ .speed{padding:7px 8px;font-size:12px;min-height:34px}
+ .direction{gap:8px;padding:12px 8px;background:#f6f9f7;border-radius:10px;min-height:220px;align-content:center}
+ .direction button{height:60px;min-width:60px;font-size:26px;border-radius:10px}
  .actions{grid-template-columns:1fr 1fr;gap:8px}
  .primary,.secondary{padding:11px 8px;font-size:13px}
  .tip{line-height:1.65}
@@ -60,7 +60,8 @@ button:active{opacity:.8;transform:scale(.98)}
 @media(max-width:360px){
  .right{grid-template-columns:minmax(0,1fr)}
  .right .actions,.right .tip{grid-column:auto}
- .direction{grid-template-columns:repeat(3,52px)}
+ .direction{grid-template-columns:repeat(3,60px);min-height:230px;padding:12px 6px}
+ .direction button{height:62px;min-width:60px}
  .actions{grid-template-columns:1fr}
 }
 /* 手机横屏：游戏区与控制区并排，棋盘按屏幕高度自动缩放 */
@@ -80,8 +81,8 @@ button:active{opacity:.8;transform:scale(.98)}
  .section-title{margin-bottom:6px}
  .speed-list{grid-template-columns:1fr 1fr;gap:5px}
  .speed{padding:8px 6px;font-size:12px;min-height:36px}
- .direction{gap:4px}
- .direction button{height:40px;min-width:42px}
+ .direction{gap:5px;padding:7px;background:#f6f9f7;border-radius:9px}
+ .direction button{height:48px;min-width:48px;font-size:22px}
  .actions{grid-template-columns:1fr 1fr;gap:6px}
  .primary,.secondary{min-height:40px;padding:8px 5px;font-size:12px}
  .tip{font-size:10px;line-height:1.5}
